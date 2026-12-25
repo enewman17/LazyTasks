@@ -1,0 +1,1 @@
+"""Master Palette command package."""

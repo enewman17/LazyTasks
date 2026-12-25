@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <title>LazyTasks</title>
+  <link rel="stylesheet" href="../../resources/palette/palette.css">
+  <link rel="stylesheet" href="../../resources/palette/lazytasks.css">
+</head>
+
+<body>
+  <div class="page">
+    <!-- Branded Header -->
+    <header class="palette-header">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <polygon points="12 2 21 7 21 17 12 22 3 17 3 7" />
+            <circle cx="12" cy="12" r="3" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>LazyTasks</h1>
+          <span id="design-mode-badge">3D Print Toolkit</span>
+        </div>
+      </div>
+      <div class="header-tools">
+        <button class="head-btn" data-view="settings" title="Palette Settings"
+          aria-label="Palette Settings">
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="3" />
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+          </svg>
+        </button>
+        <button class="close-btn" data-act="close" title="Close LazyTasks Palette" aria-label="Close">×</button>
+      </div>
+    </header>
+
+    <!-- MAIN VIEW -->
+    <div class="view" data-view-id="main">
+      <!-- Master Tab Bar -->
+      <nav class="tab-bar tab-style-2" role="tablist" aria-label="LazyTasks Tools">
+        <button class="tab-btn is-active" role="tab" aria-selected="true" data-tab="fastener_cutout"
+          title="Create hexagonal nut pocket cutouts (M2-M10 & Imperial up to 1/4&quot;)">
+          <svg viewBox="0 0 24 24">
+            <polygon points="12 2 20 7 20 17 12 22 4 17 4 7" />
+          </svg>
+          <span>Fastener Cutout</span>
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="heat_inserts"
+          title="Drill and counterbore holes for brass heat-set inserts (Coming soon)">
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="7" />
+            <circle cx="12" cy="12" r="3" />
+          </svg>
+          <span>Heat Inserts</span>
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="project_box"
+          title="Generate parametric 3D-printable enclosures (Coming soon)">
+          <svg viewBox="0 0 24 24">
+            <rect x="3" y="5" width="18" height="14" rx="2" />
+            <path d="M3 10h18" />
+          </svg>
+          <span>Project Box</span>
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="parts_library"
+          title="Insert stored boards, mounts, and 3D-print parts (Coming soon)">
+          <svg viewBox="0 0 24 24">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+          </svg>
+          <span>Library</span>
+        </button>
+      </nav>
+
+      <!-- TAB 1: FASTENER CUTOUT -->
+      <div class="tab-panel" data-tab-content="fastener_cutout">
+        <div class="scroll">
+          <!-- Placement Card -->
+          <section class="card">
+            <div class="card-head">
+              <h2>Placement</h2>
+              <span class="count" id="placement-status">No target</span>
+            </div>
+            <div class="card-body">
+              <div class="options">
+                <div class="opt-row">
+                  <span class="label"
+                    title="Single: select surface and drag/snap to a point. Multiple: select surface and pick multiple hole centers or sketch points">Placement</span>
+                  <div class="opt-ctrl">
+                    <div class="seg" data-field="placement_mode"
+                      title="Choose Single or Multiple cutout placement">
+                      <button type="button" data-value="single" class="is-on"
+                        title="Single: select surface and drag/snap to a hole center or sketch point">Single</button>
+                      <button type="button" data-value="multiple"
+                        title="Multiple: select surface and pick multiple hole centers or sketch points">Multiple</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="opt-row">
+                  <span class="label" title="Select a planar face (or circular edge on a planar face) to place the hex cutout">Target Face</span>
+                  <div class="opt-ctrl">
+                    <button class="btn select-btn" data-pick="target_face"
+                      title="Click to select a planar face or circular hole edge in the canvas">Target</button>
+                    <button class="icon" data-clear="target_face" title="Clear current face selection"
+                      aria-label="Clear current face selection">
+                      <svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12" /></svg>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="opt-row" id="multi-points-row" hidden>
+                  <span class="label" title="Hole centers and sketch points queued on the selected face">Target Points</span>
+                  <div class="opt-ctrl">
+                    <span class="count" id="multi-count-label" style="flex:1;">0 selected</span>
+                    <button class="btn" id="add-all-holes-btn" data-act="addAllHoles"
+                      title="Add all circular hole centers found on the selected face">Add All Holes</button>
+                    <button class="icon" data-act="clearMultiPoints" title="Clear queued target points"
+                      aria-label="Clear queued target points">
+                      <svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12" /></svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <p class="tip" id="placement-tip">Tip: Pick a planar face to drag the 3D hex preview and snap to hole centers or sketch points.</p>
+            </div>
+          </section>
+
+          <!-- Nut Size Card -->
+          <section class="card">
+            <div class="card-head">
+              <h2>Hex Nut Specification</h2>
+              <span class="count" id="nut-standard">ISO 4032</span>
+            </div>
+            <div class="card-body">
+              <div class="options">
+                <div class="opt-row">
+                  <span class="label" title="Choose Metric (M2-M10) or Imperial (#2-56 to 1/4&quot;-20) nut standard">System</span>
+                  <div class="opt-ctrl">
+                    <div class="seg" data-field="nut_system" title="Switch between Metric and Imperial nut tables">
+                      <button type="button" data-value="metric" class="is-on">Metric</button>
+                      <button type="button" data-value="imperial">Imperial</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="opt-row">
+                  <label class="label" for="nut-size-select" title="Select standard hex nut size">Nut Size</label>
+                  <div class="opt-ctrl">
+                    <select id="nut-size-select" data-field="nut_size" style="flex:1;"
+                      title="Select standard hex nut size (M2-M10 or Imperial up to 1/4&quot;)"></select>
+                  </div>
+                </div>
+              </div>
+
+              <div class="spec-grid">
+                <div class="spec-item" title="Nominal wrench flat-to-flat size">
+                  <span class="spec-label">Nominal AF</span>
+                  <span class="spec-val" id="spec-nominal-af">-</span>
+                </div>
+                <div class="spec-item" title="Final across-flats dimension including 3D-print clearance">
+                  <span class="spec-label">Cutout AF</span>
+                  <span class="spec-val" id="spec-effective-af">-</span>
+                </div>
+                <div class="spec-item" title="Final pocket depth including extra depth offset">
+                  <span class="spec-label">Cutout Depth</span>
+                  <span class="spec-val" id="spec-effective-depth">-</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Print Fit & Orientation Card -->
+          <section class="card">
+            <div class="card-head">
+              <h2>3D Print Fit &amp; Orientation</h2>
+            </div>
+            <div class="card-body">
+              <div class="options">
+                <div class="opt-row">
+                  <label class="label" for="clearance-input"
+                    title="Extra across-flats clearance for 3D printer tolerance">Fit Clearance</label>
+                  <div class="opt-ctrl">
+                    <input id="clearance-input" class="input-text" data-field="clearance"
+                        title="Enter across-flats clearance (e.g. 0.2 mm or 0.008 in)">
+                  </div>
+                </div>
+
+                <div class="opt-row">
+                  <label class="label" for="extra-depth-input"
+                    title="Additional pocket depth beyond nominal nut height">Depth Offset</label>
+                  <div class="opt-ctrl">
+                    <input id="extra-depth-input" class="input-text" data-field="extra_depth"
+                        title="Enter extra depth offset (e.g. 0.2 mm)">
+                  </div>
+                </div>
+
+                <div class="opt-row">
+                  <label class="label" for="angle-input"
+                    title="Rotate the hexagon pocket around the face normal (degrees)">Rotation (°)</label>
+                  <div class="opt-ctrl">
+                    <input id="angle-input" class="input-text" data-field="angle_deg"
+                        title="Enter rotation angle in degrees (-180 to 180)">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <footer class="actions">
+          <span class="busy-note" id="busy-note" hidden>Creating...</span>
+          <span class="spacer"></span>
+          <button class="btn" id="reposition-edit-btn" data-act="repositionEdit"
+            title="Drag on face to reposition the edited cutout" hidden>Reposition</button>
+          <button class="btn quiet" id="cancel-edit-btn" data-act="cancelEdit"
+            title="Exit Edit Existing mode without saving changes" hidden>Cancel</button>
+          <button class="btn" id="foot-select" data-pick="@main" data-busy="Selecting..."
+            title="Start (or stop) selecting the target face in the canvas">Selection</button>
+          <button class="btn" id="foot-edit" data-pick="edit" data-busy="Pick a cutout..."
+            title="Pick a face of an existing LazyTasks cutout to edit its size, depth, rotation or placement">Edit</button>
+          <button class="btn primary" id="create-btn" data-act="commit"
+            title="Create the hexagon nut cutout on the selected face">Create Cutout</button>
+        </footer>
+      </div>
+
+      <!-- TAB 2: HEAT INSERTS (Placeholder) -->
+      <div class="tab-panel" data-tab-content="heat_inserts" hidden>
+        <section class="card">
+          <div class="empty-state">
+            <strong>Heat-Set Inserts</strong>
+            <span>Planned tool: tapered &amp; straight boss holes sized for CNC Kitchen / Ruthex / McMaster brass inserts.</span>
+          </div>
+        </section>
+      </div>
+
+      <!-- TAB 3: PROJECT BOX (Placeholder) -->
+      <div class="tab-panel" data-tab-content="project_box" hidden>
+        <section class="card">
+          <div class="empty-state">
+            <strong>Project Box Generator</strong>
+            <span>Planned tool: parametric snap-fit or screw-lid 3D-printable enclosures with mounting bosses.</span>
+          </div>
+        </section>
+      </div>
+
+      <!-- TAB 4: PARTS LIBRARY (Placeholder) -->
+      <div class="tab-panel" data-tab-content="parts_library" hidden>
+        <section class="card">
+          <div class="empty-state">
+            <strong>Parts Library</strong>
+            <span>Planned tool: browse and insert saved STEP/F3D parts from <code>model_library/</code> into the active design.</span>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- SETTINGS VIEW -->
+    <div class="view" data-view-id="settings" hidden>
+      <div class="scroll">
+        <div data-window-settings></div>
+        <div data-selection-settings></div>
+        <div data-defaults-settings></div>
+      </div>
+
+      <footer class="actions">
+        <div class="spacer"></div>
+        <button class="btn primary" data-view="main" title="Return to the main palette view">Done</button>
+      </footer>
+    </div>
+  </div>
+
+  <script src="../../resources/palette/palette.js"></script>
+  <script>
+    window.palettePage = { render: function (full) {
+      var state = full.extra || {};
+      var fields = full.fields || {};
+      var picking = full.picking === 'target_face';
+      var pickingEdit = full.picking === 'edit';
+      var modeBadge = document.getElementById('design-mode-badge');
+      if (modeBadge && state.designMode) {
+        modeBadge.textContent = '3D Print Toolkit • ' + state.designMode;
+      }
+
+      var repoBtn = document.getElementById('reposition-edit-btn');
+      var cancelEditBtn = document.getElementById('cancel-edit-btn');
+      var createBtn = document.getElementById('create-btn');
+      var multiRow = document.getElementById('multi-points-row');
+      var multiLbl = document.getElementById('multi-count-label');
+      var addAllBtn = document.getElementById('add-all-holes-btn');
+      var tipEl = document.getElementById('placement-tip');
+      var statusEl = document.getElementById('placement-status');
+      document.getElementById('foot-select').hidden = !!state.isEditing;
+      document.getElementById('foot-edit').hidden = !!state.isEditing;
+      if (repoBtn) repoBtn.hidden = !state.isEditing || !!state.isMulti;
+      if (cancelEditBtn) cancelEditBtn.hidden = !state.isEditing;
+      if (createBtn) createBtn.textContent = state.isEditing ? 'Update Cutout' : 'Create Cutout';
+      if (multiRow) multiRow.hidden = !state.isMulti;
+      if (multiLbl) multiLbl.textContent = (state.multiCount || 0) + ' selected';
+      if (addAllBtn) addAllBtn.disabled = !state.hasTarget;
+      if (tipEl) {
+        if (state.isEditing) {
+          tipEl.textContent = 'Editing existing cutout: adjust nut size, clearance, depth, rotation, or Reposition, then Update.';
+        } else {
+          tipEl.textContent = state.isMulti
+            ? 'Tip: Select a planar face, then click hole centers or sketch points (or Add All Holes).'
+            : 'Tip: Pick a planar face to drag the 3D hex preview, snap to hole centers/sketch points, and left-click to cut.';
+        }
+      }
+      if (statusEl) {
+        if (state.isEditing) {
+          statusEl.textContent = 'Editing';
+        } else if (pickingEdit) {
+          statusEl.textContent = 'Pick cutout...';
+        } else if (state.isMulti) {
+          statusEl.textContent = (state.multiCount || 0) + ' point(s)';
+        } else if (state.dragging) {
+          statusEl.textContent = state.snapLabel ? ('Snapped: ' + state.snapLabel) : 'Dragging on face...';
+        } else {
+          statusEl.textContent = state.hasTarget ? 'Target ready' : (picking ? 'Picking...' : 'No target');
+        }
+      }
+
+      var sel = document.getElementById('nut-size-select');
+      if (sel && Array.isArray(state.nutOptions)) {
+        var curVal = fields.nut_size ? fields.nut_size.value : '';
+        var existingIds = Array.from(sel.options).map(function (o) { return o.value; });
+        var newIds = state.nutOptions.map(function (o) { return o.id; });
+        if (existingIds.join('|') !== newIds.join('|')) {
+          sel.innerHTML = '';
+          state.nutOptions.forEach(function (opt) {
+            var o = document.createElement('option');
+            o.value = opt.id;
+            o.textContent = opt.label;
+            sel.appendChild(o);
+          });
+        }
+        if (curVal) sel.value = curVal;
+      }
+
+      if (state.specReadout) {
+        var std = document.getElementById('nut-standard');
+        var nom = document.getElementById('spec-nominal-af');
+        var eff = document.getElementById('spec-effective-af');
+        var dep = document.getElementById('spec-effective-depth');
+        if (std) std.textContent = state.specReadout.standard || '';
+        if (nom) nom.textContent = state.specReadout.nominalAf || '-';
+        if (eff) eff.textContent = state.specReadout.effectiveAf || '-';
+        if (dep) dep.textContent = state.specReadout.effectiveDepth || '-';
+      }
+    } };
+  </script>
+</body>
+
+</html>

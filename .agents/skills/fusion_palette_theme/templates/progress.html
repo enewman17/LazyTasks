@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <title>My Palette progress</title>
+  <link rel="stylesheet" href="../../resources/palette/palette.css">
+</head>
+
+<body>
+  <div class="page">
+    <header class="palette-header">
+      <div class="brand">
+        <div class="brand-logo">
+          <svg viewBox="0 0 24 24"><path d="M12 3v11" /><path d="M7.5 9.5L12 14l4.5-4.5" /><path d="M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4" /></svg>
+        </div>
+        <div class="brand-text">
+          <h1>My Palette</h1>
+          <span id="headline" title="Status">Starting...</span>
+        </div>
+      </div>
+      <div class="header-tools">
+        <button class="close-btn" data-act="close" title="Hide this window (running work continues)" aria-label="Hide this window">&times;</button>
+      </div>
+    </header>
+
+    <div class="view" data-view-id="main">
+      <div class="scroll">
+        <section class="card">
+          <div class="card-body">
+            <div class="row-main">
+              <span class="row-title" id="item"></span>
+              <span class="row-sub" id="step"></span>
+            </div>
+            <div class="progress" id="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-label="Progress" title="Items finished">
+              <div class="progress-fill" id="fill"></div>
+            </div>
+            <div class="progress-info">
+              <span id="count" title="Items finished"></span>
+              <span id="percent" title="Items finished"></span>
+            </div>
+            <div class="row-main" id="errors" hidden></div>
+          </div>
+        </section>
+      </div>
+      <div class="actions">
+        <span class="spacer"></span>
+        <button class="btn" id="cancel" data-act="cancel" title="Stop after the current item">Cancel</button>
+        <button class="btn primary" id="close-btn" data-act="close" title="Close this window" hidden>Close</button>
+      </div>
+    </div>
+  </div>
+  <script src="../../resources/palette/palette.js"></script>
+  <script>
+    (function () {
+      var timer = null;
+      function $(id) { return document.getElementById(id); }
+      function text(id, value) { $(id).textContent = value; $(id).title = value; }
+
+      // Close (5), Close (4), ... then the window closes itself.
+      function stopCountdown() {
+        clearInterval(timer);
+        timer = null;
+        $('close-btn').textContent = 'Close';
+      }
+      function startCountdown(seconds) {
+        var end = Date.now() + seconds * 1000;
+        function tick() {
+          var left = Math.ceil((end - Date.now()) / 1000);
+          if (left > 0) { $('close-btn').textContent = 'Close (' + left + ')'; return; }
+          stopCountdown();
+          window.palette.send('act', { name: 'autoClose' });
+        }
+        timer = setInterval(tick, 200);
+        tick();
+      }
+      document.addEventListener('click', function (ev) {
+        if (ev.target.closest('[data-act="close"]')) stopCountdown();
+      });
+
+      window.palettePage = {
+        render: function (state) {
+          var p = state.extra || {};
+          var errors = p.errors || [];
+          var total = p.total || 0, done = p.done || 0;
+          var percent = total ? Math.round(100 * done / total) : 0;
+          var headline = p.active ? (p.title || 'Working')
+            : (p.cancelled ? 'Cancelled' : (errors.length ? 'Finished with errors' : 'Finished'));
+
+          text('headline', headline);
+          text('item', p.item || '');
+          text('step', p.step || '');
+          $('count').textContent = done + ' of ' + total + (total === 1 ? ' item' : ' items');
+          $('percent').textContent = percent + '%';
+          $('fill').style.width = percent + '%';
+          var bar = $('bar');
+          bar.setAttribute('aria-valuenow', percent);
+          bar.classList.toggle('is-busy', !!p.active);
+          bar.classList.toggle('is-error', !!errors.length);
+
+          var list = $('errors');
+          list.hidden = !errors.length;
+          list.textContent = '';
+          errors.forEach(function (e) {
+            var line = document.createElement('span');
+            line.className = 'row-sub is-error';
+            line.textContent = e;
+            list.appendChild(line);
+          });
+
+          $('cancel').hidden = !p.active;
+
+          $('close-btn').hidden = !!p.active;
+          if (p.active || errors.length || !p.autoClose) stopCountdown();
+          else if (!timer) startCountdown(p.autoClose);
+        }
+      };
+    })();
+  </script>
+</body>
+
+</html>

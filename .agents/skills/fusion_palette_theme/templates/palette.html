@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <title>My Palette</title>
+  <!-- Skeleton page for a palette on the shared framework.
+       Copy to commands/<name>/palette.html; the paths below resolve from there.
+       Styles: resources/palette/palette.css   Bindings: header of resources/palette/palette.js
+       Opened in a plain browser it renders with a mock bridge after ~3 s (layout work).
+       Placing in empty canvas space: copy the "Place in canvas" card and the
+       window.palettePage script from commands/sampleBlock/palette.html. -->
+  <link rel="stylesheet" href="../../resources/palette/palette.css">
+</head>
+
+<body>
+  <div class="page">
+    <header class="palette-header">
+      <div class="brand">
+        <div class="brand-logo">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M7 7h10M7 12h10M7 17h6" /></svg>
+        </div>
+        <div class="brand-text">
+          <h1>My Palette</h1>
+          <span>One line on what it does</span>
+        </div>
+      </div>
+      <div class="header-tools">
+        <button class="head-btn" data-view="settings" title="Settings" aria-label="Settings">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" /></svg>
+        </button>
+        <button class="close-btn" data-act="close" title="Close the palette" aria-label="Close the palette">&times;</button>
+      </div>
+    </header>
+
+    <!-- Main view -->
+    <div class="view" data-view-id="main">
+      <div class="scroll">
+        <section class="card">
+          <div class="card-head"><h2>Selection</h2></div>
+          <div class="card-body">
+            <div class="opt-row">
+              <span class="label" title="What to select in the canvas">Items</span>
+              <div class="opt-ctrl">
+                <button class="btn select-btn" data-pick="items" data-busy="Select in the canvas..."
+                  title="Start (or stop) selecting in the canvas">None selected</button>
+                <button class="icon" data-clear="items" title="Clear the selection" aria-label="Clear the selection">
+                  <svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12" /></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-head"><h2>Options</h2></div>
+          <div class="card-body">
+            <div class="opt-row">
+              <label class="label" title="Size of the item">Size</label>
+              <div class="opt-ctrl"><input class="input-text" data-field="size" title="Size of the item (enter in any length unit)"></div>
+            </div>
+          </div>
+        </section>
+      </div>
+      <div class="actions">
+        <span class="busy-note" id="busy-note" hidden>Working...</span>
+        <span class="spacer"></span>
+        <button class="btn" data-pick="@main" data-busy="Selecting..."
+          title="Start (or stop) selecting in the canvas">Selection</button>
+        <button class="btn primary" id="create-btn" data-act="commit"
+          title="Create one item per selection (one undo step each)">Create</button>
+      </div>
+    </div>
+
+    <!-- Settings view: shared cards are filled by palette.js -->
+    <div class="view" data-view-id="settings" hidden>
+      <div class="scroll">
+        <div data-window-settings></div>
+        <section class="card">
+          <div class="card-head"><h2>Options</h2></div>
+          <div class="card-body">
+            <div class="opt-row">
+              <label class="label" title="Draw the result in the canvas before Create">Show preview</label>
+              <div class="opt-ctrl">
+                <label class="switch" title="Draw the result in the canvas before Create">
+                  <input type="checkbox" data-field="show_preview"><span class="toggle"></span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </section>
+        <div data-steps-settings></div>
+        <div data-selection-settings></div>
+        <div data-defaults-settings></div>
+      </div>
+      <div class="actions">
+        <span class="spacer"></span>
+        <button class="btn primary" data-view="main" title="Back to the palette">Done</button>
+      </div>
+    </div>
+  </div>
+  <script src="../../resources/palette/palette.js"></script>
+</body>
+
+</html>

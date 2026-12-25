@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <title>LazyTasks Settings</title>
+  <link rel="stylesheet" href="../../resources/palette/palette.css">
+</head>
+
+<body>
+  <div class="page">
+    <header class="palette-header">
+      <div class="brand">
+        <div class="brand-logo">
+          <svg viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6" /></svg>
+        </div>
+        <div class="brand-text">
+          <h1>LazyTasks Settings</h1>
+          <span>Options for every palette</span>
+        </div>
+      </div>
+      <div class="header-tools">
+        <button class="head-btn" data-view="settings" title="Settings" aria-label="Settings">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" /></svg>
+        </button>
+        <button class="close-btn" data-act="close" title="Close the palette" aria-label="Close the palette">&times;</button>
+      </div>
+    </header>
+
+    <div class="view" data-view-id="main">
+      <div class="scroll">
+        <section class="card">
+          <div class="card-head"><h2>Units</h2></div>
+          <div class="card-body">
+            <div class="opt-row">
+              <label class="label" title="Units shown in length boxes. Document units follow the active design">Length units</label>
+              <div class="opt-ctrl"><select data-field="length_units" title="Units shown in length boxes. Document units follow the active design"></select></div>
+            </div>
+            <div class="opt-row">
+              <label class="label" title="Decimal places shown for decimal lengths">Decimal places</label>
+              <div class="opt-ctrl"><input class="input-text" data-field="decimals" title="Decimal places shown for decimal lengths (0 to 8)"></div>
+            </div>
+            <div class="opt-row">
+              <label class="label" title="Show inch values that fall on the fraction grid as fractions">Inch fractions</label>
+              <div class="opt-ctrl"><label class="switch" title="Show inch values that fall on the fraction grid as fractions">
+                <input type="checkbox" data-field="fractions"><span class="toggle"></span></label></div>
+            </div>
+            <div class="opt-row">
+              <label class="label" title="Smallest fraction shown for inch values">Fraction precision</label>
+              <div class="opt-ctrl"><select data-field="fraction_precision" title="Smallest fraction shown for inch values"></select></div>
+            </div>
+            <div class="opt-row">
+              <label class="label" title="Show inch and foot marks (3.5&quot;, 5' - 3&quot;) instead of the words in / ft">Allow architectural units</label>
+              <div class="opt-ctrl"><label class="switch" title="Show inch and foot marks (3.5&quot;, 5' - 3&quot;) instead of the words in / ft">
+                <input type="checkbox" data-field="architectural"><span class="toggle"></span></label></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-head"><h2>Measurement steps</h2></div>
+          <div class="card-body">
+            <div class="opt-row">
+              <label class="label" title="Step of the up / down arrows of length boxes in metric units">Increase by (metric)</label>
+              <div class="opt-ctrl"><input class="input-text" data-field="step_metric" title="Step of the up / down arrows of length boxes in metric units"></div>
+            </div>
+            <div class="opt-row">
+              <label class="label" title="Step of the up / down arrows of length boxes in inches or feet">Increase by (imperial)</label>
+              <div class="opt-ctrl"><input class="input-text" data-field="step_imperial" title="Step of the up / down arrows of length boxes in inches or feet"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-head"><h2>Keyboard</h2></div>
+          <div class="card-body">
+            <div class="opt-row">
+              <label class="label" title="Key that starts selecting in the canvas for the palette used last">Selection shortcut</label>
+              <div class="opt-ctrl"><input class="input-text" data-field="selection_shortcut" maxlength="1" title="One key that starts selecting in the canvas for the palette used last"></div>
+            </div>
+            <div class="opt-row">
+              <label class="label" title="Enter with no box active presses Create">Enter key creates</label>
+              <div class="opt-ctrl"><label class="switch" title="Enter with no box active presses Create">
+                <input type="checkbox" data-field="enter_creates"><span class="toggle"></span></label></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-head"><h2>Palettes</h2></div>
+          <div class="card-body">
+            <div class="opt-row">
+              <label class="label" title="Allow palettes to dock to the sides of the Fusion window">Make palettes dockable</label>
+              <div class="opt-ctrl"><label class="switch" title="Allow palettes to dock to the sides of the Fusion window">
+                <input type="checkbox" data-field="dockable"><span class="toggle"></span></label></div>
+            </div>
+            <div class="opt-row">
+              <label class="label" title="Hide the sketches a command creates once it has built its features">Auto hide sketch</label>
+              <div class="opt-ctrl"><label class="switch" title="Hide the sketches a command creates once it has built its features">
+                <input type="checkbox" data-field="auto_hide_sketch"><span class="toggle"></span></label></div>
+            </div>
+            <div class="opt-row">
+              <label class="label" title="Keep the palettes checked below open after Create">Keep palettes open</label>
+              <div class="opt-ctrl"><label class="switch" title="Keep the palettes checked below open after Create">
+                <input type="checkbox" data-field="keep_open"><span class="toggle"></span></label></div>
+            </div>
+            <div class="check-grid" id="keep-open-grid" title="Palettes that stay open after Create while Keep palettes open is on"></div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <div class="view" data-view-id="settings" hidden>
+      <div class="scroll">
+        <div data-window-settings></div>
+      </div>
+      <div class="actions">
+        <span class="spacer"></span>
+        <button class="btn primary" data-view="main" title="Back to the general settings">Done</button>
+      </div>
+    </div>
+  </div>
+  <script src="../../resources/palette/palette.js"></script>
+  <script>
+    // "Keep palettes open" grid: one checkbox per palette command.
+    window.palettePage = {
+      render: function (state) {
+        var grid = document.getElementById('keep-open-grid');
+        var list = (state.extra && state.extra.commands) || [];
+        var keep = state.fields.keep_open && state.fields.keep_open.value;
+        grid.innerHTML = list.map(function (c) {
+          var name = String(c.name).replace(/[&<>"]/g, function (ch) {
+            return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch];
+          });
+          return '<label title="Keep ' + name + ' open after Create"><input type="checkbox" class="check-input" data-keep="' +
+            c.id + '"' + (c.checked ? ' checked' : '') + (keep ? '' : ' disabled') + '>' + name + '</label>';
+        }).join('') || '<span class="card-note">No palettes with Create yet.</span>';
+      }
+    };
+    document.addEventListener('change', function (ev) {
+      var id = ev.target.getAttribute && ev.target.getAttribute('data-keep');
+      if (id) window.palette.send('act', { name: 'keepOpen', data: { id: id, on: ev.target.checked } });
+    });
+  </script>
+</body>
+
+</html>
