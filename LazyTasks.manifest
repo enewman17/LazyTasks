@@ -1,0 +1,13 @@
+{
+	"autodeskProduct":	"Fusion",
+	"type":	"addin",
+	"author":	"LazyTasks",
+	"description":	{
+		"":	"Palette-based add-in for repetitive 3D printing tasks: fastener cutouts, heat-set inserts, project boxes, and parts library."
+	},
+	"version":	"0.1.0",
+	"runOnStartup":	false,
+	"supportedOS":	"windows|mac",
+	"editEnabled":	true,
+	"iconFilename":	"AddInIcon.svg"
+}

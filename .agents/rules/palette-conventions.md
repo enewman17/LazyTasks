@@ -337,8 +337,11 @@ Inputs are `Field(key, kind, default, label=..., hint=..., ...)`:
 ## 6. Settings files
 - Each palette has one `<SETTINGS_NAME>.jsonc` in the add-in's settings
   folder:
-  - Windows: `%APPDATA%\<ADDIN_NAME>\Settings\`
-  - macOS: `~/Library/Application Support/<ADDIN_NAME>/Settings/`
+  - Windows: `%APPDATA%\Fusion_Add-in_Settings\<ADDIN_NAME>\`
+  - macOS: `~/Library/Application Support/Fusion_Add-in_Settings/<ADDIN_NAME>/`
+
+  `settings.move_old_folder()`, called in `commands/__init__.py` before the
+  command imports, moves files from the former `<ADDIN_NAME>/Settings` folder.
 - Each file is rewritten from the schema on every save, with a
   `// ---- <Category> ----` comment before each section, in this order:
   1. Palette window
